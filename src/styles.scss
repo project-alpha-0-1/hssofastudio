@@ -1,0 +1,142 @@
+@use '@fontsource/rozha-one';
+@use '@fontsource/mukta/400.css' as mukta-regular;
+@use '@fontsource/mukta/600.css' as mukta-semibold;
+
+:root {
+  --ink: #2a1216;
+  --soft: #6b5558;
+  --paper: #ffffff;
+  --line: #d8cccb;
+  --maroon: #6d1a2b;
+  --maroon-deep: #4c0f1c;
+  --marigold: #f0b73c;
+  --display: 'Rozha One', 'Times New Roman', serif;
+  --bar: 4.5rem;
+  --gutter: clamp(1.1rem, 4vw, 4rem);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.55 'Mukta',
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0.6rem 1.5rem;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  &.primary {
+    border-color: var(--maroon);
+    background: var(--maroon);
+    color: #fff;
+
+    &:hover {
+      border-color: var(--maroon-deep);
+      background: var(--maroon-deep);
+    }
+  }
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--ink);
+
+  button {
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 0;
+    background: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+
+  output {
+    min-width: 2rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

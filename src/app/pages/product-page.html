@@ -1,0 +1,118 @@
+<div class="layout">
+  <div class="stage" [style.background]="group().wall">
+    <app-model-viewer
+      #viewer
+      [spec]="item().spec"
+      [color]="finish().hex"
+      [label]="item().name + ' in ' + finish().name + '. Use the arrow keys to turn it.'"
+      [interactive]="true"
+      [spin]="true"
+      [reveal]="open() ? 1 : 0"
+    />
+    <div class="controls">
+      @if (group().reveal; as labels) {
+        @if (canReveal()) {
+          <button type="button" class="btn" (click)="open.set(!open())">
+            {{ open() ? labels[1] : labels[0] }}
+          </button>
+        }
+      }
+      <span class="hint">Drag to turn</span>
+      <button type="button" class="btn icon" aria-label="Zoom out" (click)="viewer.zoom(1.2)">
+        −
+      </button>
+      <button type="button" class="btn icon" aria-label="Zoom in" (click)="viewer.zoom(0.83)">
+        +
+      </button>
+    </div>
+  </div>
+
+  <div class="info">
+    <a class="back" [routerLink]="['/', group().slug]">All {{ group().name.toLowerCase() }}</a>
+    <h1>{{ item().name }}</h1>
+    <p class="summary">{{ item().summary }}</p>
+    <p class="price">{{ price() }}</p>
+
+    <fieldset>
+      <legend>
+        {{ group().finishLabel }}: <span>{{ finish().name }}</span>
+      </legend>
+      <div class="swatches">
+        @for (f of item().finishes; track f.name) {
+          <label [title]="f.name">
+            <input
+              type="radio"
+              name="finish"
+              [checked]="f === finish()"
+              (change)="finish.set(f)"
+              [attr.aria-label]="f.name"
+            />
+            <span [style.background]="f.hex"></span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Size</legend>
+      <div class="sizes">
+        @for (s of item().sizes; track s) {
+          <label>
+            <input type="radio" name="size" [checked]="s === size()" (change)="size.set(s)" />
+            <span>{{ s }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="buy">
+      <div class="stepper" role="group" aria-label="Quantity">
+        <button
+          type="button"
+          aria-label="One fewer"
+          [disabled]="quantity() <= 1"
+          (click)="quantity.set(quantity() - 1)"
+        >
+          −
+        </button>
+        <output>{{ quantity() }}</output>
+        <button
+          type="button"
+          aria-label="One more"
+          [disabled]="quantity() >= max"
+          (click)="quantity.set(quantity() + 1)"
+        >
+          +
+        </button>
+      </div>
+      <button type="button" class="btn" (click)="add()">Add to order</button>
+      <a class="btn primary" [href]="whatsapp()" target="_blank" rel="noopener"
+        >Order on WhatsApp</a
+      >
+    </div>
+    <p class="status" role="status">
+      @if (added()) {
+        Added. <a routerLink="/order">Go to your order</a>
+      }
+    </p>
+
+    <h2>{{ item().spec.kind === 'mattress' ? 'Layers, from the top' : 'Details' }}</h2>
+    <ul>
+      @for (d of item().details; track d) {
+        <li>{{ d }}</li>
+      }
+    </ul>
+    <p class="note">
+      The 3D view is a guide to shape and colour. Fabric and wood vary slightly in person.
+    </p>
+  </div>
+</div>
+
+<section class="more" aria-labelledby="more-title">
+  <h2 id="more-title">More {{ group().name.toLowerCase() }}</h2>
+  <div class="grid">
+    @for (p of others(); track p.slug) {
+      <app-product-card [category]="group()" [product]="p" />
+    }
+  </div>
+</section>

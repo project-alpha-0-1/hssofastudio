@@ -1,0 +1,121 @@
+<h1>Your order</h1>
+
+@if (rows().length) {
+  <div class="layout">
+    <ul class="lines">
+      @for (row of rows(); track row.line; let i = $index) {
+        <li>
+          <div class="thumb" [style.background]="row.category.wall">
+            <app-model-viewer
+              [spec]="row.product.spec"
+              [color]="row.finish.hex"
+              [label]="row.product.name + ' in ' + row.finish.name"
+            />
+          </div>
+          <div>
+            <h2>
+              <a [routerLink]="['/', row.category.slug, row.product.slug]">{{
+                row.product.name
+              }}</a>
+            </h2>
+            <p>{{ row.line.finish }}, {{ row.line.size }}</p>
+            <p class="price">{{ row.price }}</p>
+            <div class="actions">
+              <div
+                class="stepper"
+                role="group"
+                [attr.aria-label]="'Quantity of ' + row.product.name"
+              >
+                <button
+                  type="button"
+                  aria-label="One fewer"
+                  [disabled]="row.line.quantity <= 1"
+                  (click)="order.setQuantity(i, row.line.quantity - 1)"
+                >
+                  −
+                </button>
+                <output>{{ row.line.quantity }}</output>
+                <button
+                  type="button"
+                  aria-label="One more"
+                  [disabled]="row.line.quantity >= max"
+                  (click)="order.setQuantity(i, row.line.quantity + 1)"
+                >
+                  +
+                </button>
+              </div>
+              <button
+                type="button"
+                class="remove"
+                [attr.aria-label]="'Remove ' + row.product.name"
+                (click)="order.remove(i)"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </li>
+      }
+    </ul>
+
+    <form [formGroup]="form" (ngSubmit)="send('WhatsApp')" novalidate>
+      <h2>Where should it go?</h2>
+      <label for="name">Name</label>
+      <input
+        id="name"
+        formControlName="name"
+        autocomplete="name"
+        [attr.aria-invalid]="bad('name')"
+        aria-describedby="name-error"
+      />
+      <p class="error" id="name-error">{{ bad('name') ? 'Enter your name.' : '' }}</p>
+
+      <label for="phone">Phone</label>
+      <input
+        id="phone"
+        type="tel"
+        formControlName="phone"
+        autocomplete="tel"
+        [attr.aria-invalid]="bad('phone')"
+        aria-describedby="phone-error"
+      />
+      <p class="error" id="phone-error">
+        {{ bad('phone') ? 'Enter a phone number with at least 10 digits.' : '' }}
+      </p>
+
+      <label for="address">Delivery address</label>
+      <textarea
+        id="address"
+        rows="3"
+        formControlName="address"
+        autocomplete="street-address"
+        [attr.aria-invalid]="bad('address')"
+        aria-describedby="address-error"
+      ></textarea>
+      <p class="error" id="address-error">
+        {{ bad('address') ? 'Enter the delivery address.' : '' }}
+      </p>
+
+      <label for="note">Note, such as window sizes or floor (optional)</label>
+      <textarea id="note" rows="2" formControlName="note"></textarea>
+
+      <button type="submit" class="btn primary">Send on WhatsApp</button>
+      <button type="button" class="btn" (click)="send('email')">Send by email</button>
+      <p class="after" role="status">
+        @if (sent(); as channel) {
+          Your order is written out in {{ channel }}. Press send there to reach us.
+          <button type="button" class="remove" (click)="order.clear()">Clear this list</button>
+        } @else {
+          This opens your own app with the order written out. You pay nothing here.
+        }
+      </p>
+    </form>
+  </div>
+} @else {
+  <p class="empty">Nothing here yet. Pick a piece to start:</p>
+  <div class="links">
+    @for (c of categories; track c.slug) {
+      <a [routerLink]="['/', c.slug]" [style.background]="c.wall">{{ c.name }}</a>
+    }
+  </div>
+}

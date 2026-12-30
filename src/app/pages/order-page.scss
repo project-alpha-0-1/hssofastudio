@@ -1,0 +1,155 @@
+:host {
+  display: block;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) 5rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: 3rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+
+    a {
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+  }
+}
+
+.thumb {
+  height: 150px;
+  overflow: hidden;
+
+  app-model-viewer {
+    height: 100%;
+  }
+}
+
+.price {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.remove {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  background: #f3e4df;
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  label {
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1.5px solid #8d7779;
+    background: #fff;
+    resize: vertical;
+
+    &[aria-invalid='true'] {
+      border-color: #a92a1f;
+    }
+  }
+
+  #note {
+    margin-bottom: 1.25rem;
+  }
+
+  .btn {
+    margin-bottom: 0.7rem;
+  }
+}
+
+.error {
+  min-height: 1.5rem;
+  margin: 0.15rem 0 0.35rem;
+  color: #a92a1f;
+  font-size: 0.95rem;
+}
+
+.after {
+  color: var(--soft);
+}
+
+.empty {
+  margin: 1.5rem 0;
+  font-size: 1.15rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  a {
+    padding: 0.9rem 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lines li {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .thumb {
+    height: 110px;
+  }
+}
