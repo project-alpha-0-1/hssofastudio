@@ -1,31 +1,11 @@
 <div class="layout">
-  <div class="stage" [style.background]="group().wall">
-    <app-model-viewer
-      #viewer
-      [spec]="item().spec"
-      [color]="finish().hex"
-      [label]="item().name + ' in ' + finish().name + '. Use the arrow keys to turn it.'"
-      [interactive]="true"
-      [spin]="true"
-      [reveal]="open() ? 1 : 0"
-    />
-    <div class="controls">
-      @if (group().reveal; as labels) {
-        @if (canReveal()) {
-          <button type="button" class="btn" (click)="open.set(!open())">
-            {{ open() ? labels[1] : labels[0] }}
-          </button>
-        }
-      }
-      <span class="hint">Drag to turn</span>
-      <button type="button" class="btn icon" aria-label="Zoom out" (click)="viewer.zoom(1.2)">
-        −
-      </button>
-      <button type="button" class="btn icon" aria-label="Zoom in" (click)="viewer.zoom(0.83)">
-        +
-      </button>
-    </div>
-  </div>
+  <img
+    class="stage"
+    [src]="photo(item())"
+    [alt]="item().name + ' in ' + item().finishes[0].name"
+    width="1200"
+    height="900"
+  />
 
   <div class="info">
     <a class="back" [routerLink]="['/', group().slug]">All {{ group().name.toLowerCase() }}</a>
@@ -96,14 +76,15 @@
       }
     </p>
 
-    <h2>{{ item().spec.kind === 'mattress' ? 'Layers, from the top' : 'Details' }}</h2>
+    <h2>{{ group().slug === 'mattresses' ? 'Layers, from the top' : 'Details' }}</h2>
     <ul>
       @for (d of item().details; track d) {
         <li>{{ d }}</li>
       }
     </ul>
     <p class="note">
-      The 3D view is a guide to shape and colour. Fabric and wood vary slightly in person.
+      The photo shows {{ item().finishes[0].name.toLowerCase() }}. Colours vary slightly in person,
+      so ask us for a sample or more photos on WhatsApp.
     </p>
   </div>
 </div>

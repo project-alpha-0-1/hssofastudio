@@ -5,13 +5,7 @@
     <ul class="lines">
       @for (row of rows(); track row.line; let i = $index) {
         <li>
-          <div class="thumb" [style.background]="row.category.wall">
-            <app-model-viewer
-              [spec]="row.product.spec"
-              [color]="row.finish.hex"
-              [label]="row.product.name + ' in ' + row.finish.name"
-            />
-          </div>
+          <img class="thumb" [src]="photo(row.product)" alt="" width="1200" height="900" />
           <div>
             <h2>
               <a [routerLink]="['/', row.category.slug, row.product.slug]">{{
@@ -100,7 +94,9 @@
       <textarea id="note" rows="2" formControlName="note"></textarea>
 
       <button type="submit" class="btn primary">Send on WhatsApp</button>
-      <button type="button" class="btn" (click)="send('email')">Send by email</button>
+      @if (shop.email) {
+        <button type="button" class="btn" (click)="send('email')">Send by email</button>
+      }
       <p class="after" role="status">
         @if (sent(); as channel) {
           Your order is written out in {{ channel }}. Press send there to reach us.
@@ -115,7 +111,7 @@
   <p class="empty">Nothing here yet. Pick a piece to start:</p>
   <div class="links">
     @for (c of categories; track c.slug) {
-      <a [routerLink]="['/', c.slug]" [style.background]="c.wall">{{ c.name }}</a>
+      <a [routerLink]="['/', c.slug]" class="btn">{{ c.name }}</a>
     }
   </div>
 }

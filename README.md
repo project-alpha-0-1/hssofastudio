@@ -1,6 +1,6 @@
-# ComfortCraft furniture store
+# HS Sofa Studio furniture store
 
-An Angular shop with 3D products and no backend. Customers build an order and send it to the shop
+An Angular shop with no backend. Customers build an order and send it to the shop
 from their own WhatsApp or email.
 
 ## Run it
@@ -15,16 +15,18 @@ npm run build    # output in dist/furniture-store/browser
 ## Before going live
 
 1. `src/app/core/shop.config.ts`: shop name, WhatsApp number, phone, email, address and hours.
-   The current values are placeholders, so orders will not reach anyone until they are changed.
+   The phone, address and hours are repeated in `src/index.html` for search engines.
 2. `src/app/core/catalogue.ts`: products, colours, sizes and details. All of these are samples.
    Add `price: 24999` to a product to show a price instead of "Price on enquiry".
-3. `src/index.html` and `public/favicon.svg`: page title and icon.
+3. `src/index.html`: page title and search details. The logo is `public/assets/images/logo.webp`, the tab icon `icon.png`.
 
 The host must serve `index.html` for unknown paths, so links such as `/sofas/aangan` open directly.
 
-## How the 3D works
+## Photos
 
-- `src/app/three/models.ts` builds every piece in code, so there are no model files or photos.
-- A product's `spec` in the catalogue sets its shape, for example `seats`, `arm` or `chaise` on a sofa.
-- `src/app/three/engine.ts` has one WebGL renderer that draws into every picture on the page.
-  It stops when nothing is moving.
+All pictures are in `public/assets/images`. A product's photo is `products/<slug>.webp`, where the slug is
+the one in `src/app/core/catalogue.ts`. To change a photo, save a new one (4:3, about 1200 × 900) under the same
+name. `home.webp` and `contact.webp` are the large pictures on those pages.
+
+The current photos are stock pictures from Unsplash, free for commercial use under the
+[Unsplash License](https://unsplash.com/license). Replace them with photos of the real stock.

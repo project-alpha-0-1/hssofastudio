@@ -1,28 +1,13 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Category, priceLabel, Product } from '../core/catalogue';
-import { ModelViewer } from './model-viewer';
+import { Category, photo, priceLabel, Product } from '../core/catalogue';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, ModelViewer],
+  imports: [RouterLink],
   template: `
-    <a
-      [routerLink]="['/', category().slug, product().slug]"
-      (pointerenter)="active.set(true)"
-      (pointerleave)="active.set(false)"
-      (focus)="active.set(true)"
-      (blur)="active.set(false)"
-    >
-      <div class="stage" [style.background]="category().wall">
-        <app-model-viewer
-          [spec]="product().spec"
-          [color]="product().finishes[0].hex"
-          [label]="product().name"
-          [spin]="active()"
-          [reveal]="product().spec.kind === 'curtain' ? 0.35 : 0"
-        />
-      </div>
+    <a [routerLink]="['/', category().slug, product().slug]">
+      <img [src]="photo(product())" alt="" width="1200" height="900" loading="lazy" />
       <h3>{{ product().name }}</h3>
     </a>
     <p>{{ product().summary }}</p>
@@ -40,12 +25,13 @@ import { ModelViewer } from './model-viewer';
       display: block;
       text-decoration: none;
     }
-    .stage {
+    img {
+      display: block;
+      width: 100%;
+      height: var(--stage, auto);
+      aspect-ratio: 4 / 3;
       margin-bottom: 0.9rem;
-      overflow: hidden;
-    }
-    app-model-viewer {
-      height: var(--stage, 300px);
+      object-fit: cover;
     }
     a:hover h3 {
       text-decoration: underline;
@@ -81,7 +67,7 @@ import { ModelViewer } from './model-viewer';
 export class ProductCard {
   readonly category = input.required<Category>();
   readonly product = input.required<Product>();
-  protected readonly active = signal(false);
+  protected readonly photo = photo;
   protected readonly price = priceLabel;
 
   protected names(): string {

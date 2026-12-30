@@ -1,15 +1,14 @@
-import { ModelSpec } from '../three/specs';
-
 export interface Finish {
   name: string;
   hex: string;
 }
 
 export interface Product {
+  /** Also names the photo: public/assets/images/products/<slug>.webp */
   slug: string;
   name: string;
   summary: string;
-  spec: ModelSpec;
+  /** The first one is the colour in the photo. */
   finishes: Finish[];
   sizes: string[];
   details: string[];
@@ -21,11 +20,7 @@ export interface Category {
   slug: 'sofas' | 'chairs' | 'dining-tables' | 'mattresses' | 'curtains' | 'pillows';
   name: string;
   intro: string;
-  /** Wall colour behind the pieces. */
-  wall: string;
   finishLabel: string;
-  /** Labels for the moving part of the 3D model, as [closed, open]. */
-  reveal?: [string, string];
   products: Product[];
 }
 
@@ -41,6 +36,12 @@ const blush = { name: 'Blush', hex: '#dba9a0' };
 const white = { name: 'White', hex: '#f6f3ee' };
 const sky = { name: 'Sky', hex: '#a9c2de' };
 
+const tan = { name: 'Tan', hex: '#b5794a' };
+const brown = { name: 'Dark brown', hex: '#43291f' };
+const charcoal = { name: 'Charcoal', hex: '#2f2d30' };
+const bottle = { name: 'Bottle green', hex: '#1f4a3d' };
+const mist = { name: 'Mist', hex: '#b9c6cc' };
+
 const sheesham = { name: 'Sheesham', hex: '#8a5230' };
 const teak = { name: 'Teak', hex: '#b98046' };
 const walnut = { name: 'Walnut', hex: '#5f3f2b' };
@@ -52,51 +53,71 @@ export const categories: Category[] = [
     slug: 'sofas',
     name: 'Sofas',
     intro: 'Two-seaters to corner sofas, upholstered in the colour you choose.',
-    wall: '#ecbfb3',
-    finishLabel: 'Fabric',
+    finishLabel: 'Upholstery',
     products: [
       {
         slug: 'aangan',
         name: 'Aangan three-seater',
         summary: 'Square arms, deep seats and loose back cushions.',
-        spec: { kind: 'sofa', width: 2.15, seats: 3, arm: 'track', accent: '#e3b04b' },
-        finishes: [teal, rust, oat, slate],
+        finishes: [tan, oat, slate, teal],
         sizes: ['3 seater, 215 cm', '2 seater, 155 cm'],
-        details: ['Solid wood frame', 'High-density foam seats', 'Removable cushion covers'],
+        details: ['Solid wood frame', 'High-density foam seats', 'Angled wooden legs'],
       },
       {
         slug: 'haveli',
         name: 'Haveli Chesterfield',
         summary: 'Rolled arms and a deep-buttoned back.',
-        spec: { kind: 'sofa', width: 2.1, seats: 2, arm: 'roll', tufted: true, accent: '#d8b98a' },
-        finishes: [wine, olive, navy, rust],
+        finishes: [brown, wine, olive, navy],
         sizes: ['3 seater, 210 cm', '2 seater, 165 cm'],
-        details: ['Hand-buttoned back', 'Velvet or leatherette', 'Turned wooden feet'],
+        details: ['Hand-buttoned back', 'Velvet or leatherette', 'Rolled, buttoned arms'],
       },
       {
         slug: 'kona',
         name: 'Kona corner sofa',
         summary: 'A long chaise on one side for stretching out.',
-        spec: {
-          kind: 'sofa',
-          width: 2.55,
-          seats: 3,
-          arm: 'track',
-          chaise: true,
-          accent: '#c96f4a',
-        },
-        finishes: [slate, oat, olive, teal],
+        finishes: [charcoal, slate, oat, olive],
         sizes: ['Chaise on the right, 255 cm', 'Chaise on the left, 255 cm'],
         details: ['Solid wood frame', 'Chaise 160 cm deep', 'Removable cushion covers'],
       },
       {
         slug: 'jhula',
-        name: 'Jhula two-seater',
-        summary: 'An open wooden frame that suits smaller rooms.',
-        spec: { kind: 'sofa', width: 1.5, seats: 2, arm: 'wood', accent: '#f0e4cf' },
-        finishes: [mustard, teal, blush, slate],
+        name: 'Jhula velvet sofa',
+        summary: 'Slim arms and tapered legs that suit smaller rooms.',
+        finishes: [bottle, teal, mustard, blush],
         sizes: ['2 seater, 150 cm', '3 seater, 200 cm'],
-        details: ['Exposed wooden frame', 'Lift-off cushions', 'Light enough for two to move'],
+        details: ['Velvet cover', 'Tapered wooden legs', 'Two loose back cushions'],
+      },
+      {
+        slug: 'rangeen',
+        name: 'Rangeen leather sofa',
+        summary: 'Slim, low arms on a metal base.',
+        finishes: [rust, tan, brown, charcoal],
+        sizes: ['2 seater', '3 seater', 'Made to measure'],
+        details: ['Leather or leatherette', 'Metal base', 'Two wide seats'],
+      },
+      {
+        slug: 'basant',
+        name: 'Basant slipcover sofa',
+        summary: 'A bright, loose cover you can take off and wash.',
+        finishes: [mustard, oat, slate, sky],
+        sizes: ['2 seater', '3 seater', 'Made to measure'],
+        details: ['Removable cover', 'Wide, square arms', 'Solid wood frame'],
+      },
+      {
+        slug: 'shaam',
+        name: 'Shaam classic sofa',
+        summary: 'Neat, buttoned back cushions and narrow arms.',
+        finishes: [sky, slate, oat, navy],
+        sizes: ['2 seater', '3 seater', 'Made to measure'],
+        details: ['Buttoned back cushions', 'High-density foam seats', 'Solid wood frame'],
+      },
+      {
+        slug: 'neelam',
+        name: 'Neelam corner sofa',
+        summary: 'An L-shape that makes the most of a corner.',
+        finishes: [navy, teal, slate, oat],
+        sizes: ['Left corner', 'Right corner', 'Made to measure'],
+        details: ['L-shaped frame', 'Buttoned back', 'Tapered wooden legs'],
       },
     ],
   },
@@ -104,44 +125,71 @@ export const categories: Category[] = [
     slug: 'chairs',
     name: 'Chairs',
     intro: 'For the table, the reading corner and the balcony.',
-    wall: '#e2dcda',
     finishLabel: 'Seat fabric',
     products: [
       {
         slug: 'katori',
         name: 'Katori tub chair',
-        summary: 'A rounded, channelled back that wraps around you.',
-        spec: { kind: 'chair', style: 'barrel', wood: '#6b4428' },
-        finishes: [rust, teal, wine, oat],
+        summary: 'A rounded back and arms that wrap around you.',
+        finishes: [mist, teal, wine, oat],
         sizes: ['One size, 76 cm wide'],
-        details: ['Channel-stitched back', 'Velvet or cotton blend', 'Splayed wooden legs'],
+        details: ['Deep, curved seat', 'Velvet or cotton blend', 'Wooden legs'],
       },
       {
         slug: 'dopahar',
         name: 'Dopahar lounge chair',
         summary: 'Low, reclined and made for afternoons.',
-        spec: { kind: 'chair', style: 'lounge', wood: '#a86f3e' },
-        finishes: [olive, navy, white, rust],
+        finishes: [bottle, navy, white, rust],
         sizes: ['One size, 78 cm wide'],
-        details: ['Solid wood frame', 'Lift-off cushions', 'Flat, wide armrests'],
+        details: ['Solid wood frame', 'Padded seat and back', 'Curved wooden armrests'],
       },
       {
         slug: 'nani',
-        name: 'Nani rocking chair',
-        summary: 'A spindle-back rocker with a padded seat.',
-        spec: { kind: 'chair', style: 'rocker', wood: '#7a4a2a' },
-        finishes: [oat, teal, wine, mustard],
-        sizes: ['One size, 60 cm wide'],
-        details: ['Spindle back', 'Curved wooden runners', 'Tie-on seat cushion'],
+        name: 'Nani wing chair',
+        summary: 'A high, winged back for long evenings of reading.',
+        finishes: [mustard, teal, wine, oat],
+        sizes: ['Chair only', 'Chair and footstool'],
+        details: ['High winged back', 'Padded arms', 'Tapered wooden legs'],
       },
       {
         slug: 'saada',
         name: 'Saada dining chair',
-        summary: 'A plain, sturdy chair with a curved backrest.',
-        spec: { kind: 'chair', style: 'dining', wood: '#8a5230' },
-        finishes: [navy, oat, olive, rust],
+        summary: 'A tall, padded chair with a curved backrest.',
+        finishes: [slate, oat, olive, navy],
         sizes: ['Single chair', 'Pair', 'Set of 4', 'Set of 6'],
-        details: ['Seat height 46 cm', 'Solid wood frame', 'Padded seat'],
+        details: ['Padded seat and back', 'Seat height 46 cm', 'Solid wood legs'],
+      },
+      {
+        slug: 'chakri',
+        name: 'Chakri swivel chair',
+        summary: 'A wide, padded seat that turns on a wooden base.',
+        finishes: [oat, slate, olive, navy],
+        sizes: ['One size'],
+        details: ['Turns all the way round', 'Wooden star base', 'Padded seat and back'],
+      },
+      {
+        slug: 'nawab',
+        name: 'Nawab carved armchair',
+        summary: 'A traditional armchair with a carved wooden frame.',
+        finishes: [wine, bottle, navy, oat],
+        sizes: ['Single chair', 'Pair'],
+        details: ['Carved wooden frame', 'Rolled arms', 'Velvet cover'],
+      },
+      {
+        slug: 'sona',
+        name: 'Sona armchair',
+        summary: 'A neat armchair for a corner or beside the sofa.',
+        finishes: [mustard, teal, slate, rust],
+        sizes: ['Single chair', 'Pair'],
+        details: ['Padded arms', 'Slim wooden legs', 'Solid wood frame'],
+      },
+      {
+        slug: 'oonchi',
+        name: 'Oonchi bar chair',
+        summary: 'A tall chair for a kitchen counter or a cafe.',
+        finishes: [charcoal, white, slate],
+        sizes: ['Single chair', 'Pair', 'Set of 4'],
+        details: ['Moulded seat', 'Wooden legs', 'Metal footrest'],
       },
     ],
   },
@@ -149,104 +197,84 @@ export const categories: Category[] = [
     slug: 'dining-tables',
     name: 'Dining tables',
     intro: 'Tables for four to six, with chairs to match.',
-    wall: '#e2dcda',
     finishLabel: 'Wood',
-    reveal: ['Tuck the chairs in', 'Pull the chairs out'],
     products: [
       {
         slug: 'parivar',
         name: 'Parivar six-seater',
-        summary: 'A family table on four tapered legs.',
-        spec: {
-          kind: 'table',
-          shape: 'rect',
-          width: 1.8,
-          depth: 0.92,
-          base: 'legs',
-          top: 'wood',
-          chairs: 6,
-          seat: '#e4dccd',
-        },
-        finishes: [sheesham, teak, walnut, ash],
+        summary: 'A long family table on broad wooden legs.',
+        finishes: [walnut, sheesham, teak, ash],
         sizes: ['Table and 6 chairs', 'Table and 4 chairs', 'Table only'],
         details: ['Top 180 × 92 cm', 'Solid wood', 'Height 75 cm'],
       },
       {
         slug: 'chaupal',
         name: 'Chaupal round table',
-        summary: 'A round top on one turned pedestal.',
-        spec: {
-          kind: 'table',
-          shape: 'round',
-          width: 1.15,
-          depth: 1.15,
-          base: 'pedestal',
-          top: 'wood',
-          chairs: 4,
-          seat: '#4f6d66',
-        },
+        summary: 'A round wooden top on a single central base.',
         finishes: [teak, sheesham, walnut, ash],
         sizes: ['Table and 4 chairs', 'Table only'],
-        details: ['Top 115 cm across', 'Turned solid wood base', 'Height 75 cm'],
+        details: ['Top 115 cm across', 'Black metal base', 'Height 75 cm'],
       },
       {
         slug: 'sangam',
-        name: 'Sangam marble table',
-        summary: 'A pale marble top on black metal loops.',
-        spec: {
-          kind: 'table',
-          shape: 'rect',
-          width: 1.6,
-          depth: 0.88,
-          base: 'metal',
-          top: 'marble',
-          chairs: 4,
-          seat: '#8b4a3a',
-        },
-        finishes: [{ name: 'White marble', hex: '#f4f3f0' }],
+        name: 'Sangam white table',
+        summary: 'A round white top that keeps a small room bright.',
+        finishes: [white],
         sizes: ['Table and 4 chairs', 'Table only'],
-        details: ['Top 160 × 88 cm', 'Powder-coated metal base', 'Wipe-clean surface'],
+        details: ['Round white top', 'Central wooden base', 'Wipe-clean surface'],
       },
       {
         slug: 'karigar',
         name: 'Karigar trestle table',
-        summary: 'Crossed legs and a long stretcher, workshop style.',
-        spec: {
-          kind: 'table',
-          shape: 'rect',
-          width: 1.8,
-          depth: 0.9,
-          base: 'trestle',
-          top: 'wood',
-          chairs: 4,
-          seat: '#39465a',
-        },
-        finishes: [ash, teak, sheesham, walnut],
+        summary: 'A thick plank top on angled legs, workshop style.',
+        finishes: [sheesham, teak, walnut, ash],
         sizes: ['Table and 4 chairs', 'Table only'],
-        details: ['Top 180 × 90 cm', 'Comes apart for moving', 'Height 75 cm'],
+        details: ['Top 180 × 90 cm', 'Angled wooden legs', 'Height 75 cm'],
+      },
+      {
+        slug: 'dawat',
+        name: 'Dawat dining set',
+        summary: 'A long table with velvet chairs, for big family meals.',
+        finishes: [white],
+        sizes: ['Table and 6 chairs', 'Table and 4 chairs', 'Table only'],
+        details: ['Seats six to eight', 'Velvet chairs', 'Slim metal legs'],
+      },
+      {
+        slug: 'subah',
+        name: 'Subah breakfast table',
+        summary: 'A pale top on splayed wooden legs, for small kitchens.',
+        finishes: [white, ash],
+        sizes: ['Table and 4 chairs', 'Table only'],
+        details: ['Wipe-clean top', 'Splayed wooden legs', 'Seats four'],
+      },
+      {
+        slug: 'raatrani',
+        name: 'Raatrani black table',
+        summary: 'A slim black table with curved grey chairs.',
+        finishes: [charcoal, walnut],
+        sizes: ['Table and 6 chairs', 'Table and 4 chairs', 'Table only'],
+        details: ['Dark, matt finish', 'Slim legs', 'Seats six'],
+      },
+      {
+        slug: 'milan',
+        name: 'Milan compact set',
+        summary: 'Chairs that tuck right in under a rounded top.',
+        finishes: [teak, walnut, ash],
+        sizes: ['Table and 4 chairs', 'Table only'],
+        details: ['Rounded corners', 'Solid wood legs', 'Chairs with padded seats'],
       },
     ],
   },
   {
     slug: 'mattresses',
     name: 'Mattresses',
-    intro: 'Pull each one apart to see what you would be sleeping on.',
-    wall: '#f0b73c',
+    intro: 'Spring, foam, coir and latex in standard bed sizes. Beds and bedding are not included.',
     finishLabel: 'Cover',
-    reveal: ['See the layers', 'Close it up'],
     products: [
       {
         slug: 'neend',
         name: 'Neend pocket spring',
         summary: 'Separate springs under a soft foam layer.',
-        spec: {
-          kind: 'mattress',
-          layers: [
-            { kind: 'foam', height: 0.05, color: '#f3dfae' },
-            { kind: 'spring', height: 0.13, color: '#c3c8cf' },
-            { kind: 'foam', height: 0.03, color: '#a9c4d9' },
-          ],
-        },
         finishes: [white, sky, blush],
         sizes: [
           'Single, 72 × 36 in',
@@ -260,15 +288,7 @@ export const categories: Category[] = [
         slug: 'badal',
         name: 'Badal memory foam',
         summary: 'Slow, moulding foam on a supportive core.',
-        spec: {
-          kind: 'mattress',
-          layers: [
-            { kind: 'foam', height: 0.06, color: '#cfe3dc' },
-            { kind: 'foam', height: 0.05, color: '#8fb8b3' },
-            { kind: 'foam', height: 0.09, color: '#5d8790' },
-          ],
-        },
-        finishes: [sky, white, oat],
+        finishes: [white, sky, oat],
         sizes: [
           'Single, 72 × 36 in',
           'Double, 72 × 48 in',
@@ -281,15 +301,7 @@ export const categories: Category[] = [
         slug: 'sthir',
         name: 'Sthir coir mattress',
         summary: 'Firm coconut coir with a thin foam top.',
-        spec: {
-          kind: 'mattress',
-          layers: [
-            { kind: 'foam', height: 0.03, color: '#efe3c8' },
-            { kind: 'coir', height: 0.09, color: '#9a6b3f' },
-            { kind: 'foam', height: 0.03, color: '#efe3c8' },
-          ],
-        },
-        finishes: [oat, blush, sky],
+        finishes: [white, oat, sky],
         sizes: [
           'Single, 72 × 36 in',
           'Double, 72 × 48 in',
@@ -302,13 +314,6 @@ export const categories: Category[] = [
         slug: 'patta',
         name: 'Patta latex mattress',
         summary: 'Springy, dimpled latex that lets air through.',
-        spec: {
-          kind: 'mattress',
-          layers: [
-            { kind: 'latex', height: 0.08, color: '#f7efdc' },
-            { kind: 'foam', height: 0.1, color: '#c7d3a5' },
-          ],
-        },
         finishes: [white, oat, sky],
         sizes: [
           'Single, 72 × 36 in',
@@ -318,30 +323,78 @@ export const categories: Category[] = [
         ],
         details: ['Quilted cover', 'Latex', 'Support foam'],
       },
+      {
+        slug: 'aaram',
+        name: 'Aaram bonnell spring',
+        summary: 'Linked springs with a firm, bouncy feel.',
+        finishes: [white, sky, oat],
+        sizes: [
+          'Single, 72 × 36 in',
+          'Double, 72 × 48 in',
+          'Queen, 78 × 60 in',
+          'King, 78 × 72 in',
+        ],
+        details: ['Quilted cover', 'Comfort foam', 'Bonnell springs', 'Felt pad'],
+      },
+      {
+        slug: 'chandni',
+        name: 'Chandni hybrid',
+        summary: 'Pocket springs topped with a layer of latex.',
+        finishes: [white, oat, sky],
+        sizes: [
+          'Single, 72 × 36 in',
+          'Double, 72 × 48 in',
+          'Queen, 78 × 60 in',
+          'King, 78 × 72 in',
+        ],
+        details: ['Quilted cover', 'Latex', 'Pocket springs', 'Base foam'],
+      },
+      {
+        slug: 'raat',
+        name: 'Raat firm foam',
+        summary: 'Dense bonded foam for people who like a hard bed.',
+        finishes: [white, oat, sky],
+        sizes: [
+          'Single, 72 × 36 in',
+          'Double, 72 × 48 in',
+          'Queen, 78 × 60 in',
+          'King, 78 × 72 in',
+        ],
+        details: ['Quilted cover', 'Comfort foam', 'Bonded foam'],
+      },
+      {
+        slug: 'shahi',
+        name: 'Shahi pillow-top',
+        summary: 'An extra cushioned layer stitched on top.',
+        finishes: [white, blush, oat],
+        sizes: [
+          'Single, 72 × 36 in',
+          'Double, 72 × 48 in',
+          'Queen, 78 × 60 in',
+          'King, 78 × 72 in',
+        ],
+        details: ['Padded pillow-top', 'Memory foam', 'Pocket springs', 'Base foam'],
+      },
     ],
   },
   {
     slug: 'curtains',
     name: 'Curtains',
     intro: 'Stitched to your window. Send us the width and drop.',
-    wall: '#ecbfb3',
     finishLabel: 'Fabric',
-    reveal: ['Open', 'Close'],
     products: [
       {
         slug: 'lehar',
         name: 'Lehar pleated curtains',
-        summary: 'Full, even folds that fall to the floor.',
-        spec: { kind: 'curtain', style: 'pleat' },
-        finishes: [teal, mustard, wine, oat],
+        summary: 'Heavy, even folds that keep the light out.',
+        finishes: [charcoal, teal, wine, oat],
         sizes: ['Door, 7 ft drop', 'Long door, 9 ft drop', 'Window, 5 ft drop', 'Made to measure'],
-        details: ['Sold as a pair', 'Lined or unlined', 'Hangs on rings'],
+        details: ['Sold as a pair', 'Lined or unlined', 'Hangs on a rod'],
       },
       {
         slug: 'malmal',
         name: 'Malmal sheers',
         summary: 'Fine cloth that softens daylight.',
-        spec: { kind: 'curtain', style: 'sheer' },
         finishes: [white, sky, blush],
         sizes: ['Door, 7 ft drop', 'Long door, 9 ft drop', 'Window, 5 ft drop', 'Made to measure'],
         details: [
@@ -354,34 +407,62 @@ export const categories: Category[] = [
         slug: 'mehfil',
         name: 'Mehfil tie-back drapes',
         summary: 'Heavy drapes gathered at the waist.',
-        spec: { kind: 'curtain', style: 'tieback' },
-        finishes: [wine, navy, olive, rust],
+        finishes: [olive, wine, navy, rust],
         sizes: ['Door, 7 ft drop', 'Long door, 9 ft drop', 'Made to measure'],
         details: ['Sold as a pair', 'Tie-backs included', 'Velvet or heavy cotton'],
       },
       {
         slug: 'parda',
-        name: 'Parda roman blind',
-        summary: 'Folds up flat and keeps the sill clear.',
-        spec: { kind: 'curtain', style: 'roman' },
-        finishes: [oat, slate, olive, blush],
-        sizes: ['Up to 4 ft wide', 'Up to 6 ft wide', 'Made to measure'],
-        details: ['Side cord control', 'Cotton or linen blend', 'Fits inside or over the frame'],
+        name: 'Parda ceiling-to-floor curtains',
+        summary: 'Long, soft folds that make a room look taller.',
+        finishes: [slate, oat, olive, blush],
+        sizes: ['Long door, 9 ft drop', 'Made to measure'],
+        details: ['Sold as a pair', 'Hangs from a ceiling track', 'Cotton or linen blend'],
+      },
+      {
+        slug: 'savera',
+        name: 'Savera wide sheers',
+        summary: 'Floor-length sheers for wide windows and balconies.',
+        finishes: [white, oat, sky],
+        sizes: ['Door, 7 ft drop', 'Long door, 9 ft drop', 'Window, 5 ft drop', 'Made to measure'],
+        details: ['Sold as a pair', 'Light, see-through weave', 'Hangs from a ceiling track'],
+      },
+      {
+        slug: 'bhor',
+        name: 'Bhor cotton curtains',
+        summary: 'Plain, pale cotton that lets the morning in.',
+        finishes: [white, oat, blush],
+        sizes: ['Door, 7 ft drop', 'Long door, 9 ft drop', 'Window, 5 ft drop', 'Made to measure'],
+        details: ['Sold as a pair', 'Light cotton', 'Tie-backs on request'],
+      },
+      {
+        slug: 'mitti',
+        name: 'Mitti linen curtains',
+        summary: 'Earthy, medium-weight curtains for a warm room.',
+        finishes: [brown, rust, oat, olive],
+        sizes: ['Door, 7 ft drop', 'Long door, 9 ft drop', 'Window, 5 ft drop', 'Made to measure'],
+        details: ['Sold as a pair', 'Linen blend', 'Lined or unlined'],
+      },
+      {
+        slug: 'dhundh',
+        name: 'Dhundh voile curtains',
+        summary: 'Misty voile on a slim rod, to frame a window.',
+        finishes: [mist, white, sky],
+        sizes: ['Door, 7 ft drop', 'Long door, 9 ft drop', 'Window, 5 ft drop', 'Made to measure'],
+        details: ['Sold as a pair', 'Soft voile', 'Hangs on a rod'],
       },
     ],
   },
   {
     slug: 'pillows',
     name: 'Pillows',
-    intro: 'For sleeping, for sofas and for the floor.',
-    wall: '#e2dcda',
+    intro: 'For sleeping and for sofas.',
     finishLabel: 'Cover',
     products: [
       {
         slug: 'rui',
         name: 'Rui bed pillow',
         summary: 'A soft, full pillow for everyday sleep.',
-        spec: { kind: 'pillow', shape: 'bed', accent: '#7f93b8' },
         finishes: [white, sky, blush],
         sizes: ['Pair, 27 × 18 in', 'Single, 27 × 18 in'],
         details: ['Microfibre or cotton fill', 'Cotton cover', 'Piped edge'],
@@ -390,28 +471,57 @@ export const categories: Category[] = [
         slug: 'dhaari',
         name: 'Dhaari striped cushion',
         summary: 'A striped cushion with a plain partner.',
-        spec: { kind: 'pillow', shape: 'square', accent: '#27545a' },
-        finishes: [oat, mustard, blush, sky],
+        finishes: [rust, mustard, blush, sky],
         sizes: ['16 × 16 in', '18 × 18 in', '20 × 20 in'],
         details: ['Sold as a pair', 'Hidden zip', 'Removable cover'],
       },
       {
         slug: 'gol',
-        name: 'Gol pleated cushion',
-        summary: 'Round, pleated and buttoned in the middle.',
-        spec: { kind: 'pillow', shape: 'round', accent: '#d9a02f' },
-        finishes: [wine, teal, rust, olive],
-        sizes: ['16 in across', '20 in across'],
-        details: ['Gathered velvet', 'Covered button', 'Fibre fill'],
+        name: 'Gol plain cushion',
+        summary: 'A plain cushion that goes with any sofa.',
+        finishes: [white, wine, teal, olive],
+        sizes: ['16 × 16 in', '18 × 18 in', '20 × 20 in'],
+        details: ['Hidden zip', 'Removable cover', 'Fibre fill'],
       },
       {
         slug: 'masnad',
-        name: 'Masnad bolster',
-        summary: 'A firm bolster for diwans and floor seating.',
-        spec: { kind: 'pillow', shape: 'bolster', accent: '#c4933b' },
-        finishes: [navy, wine, olive, oat],
-        sizes: ['24 × 8 in', '30 × 9 in'],
-        details: ['Sold as a pair', 'Firm cotton fill', 'Corded trim'],
+        name: 'Masnad cushion set',
+        summary: 'Three cushions in textures that sit well together.',
+        finishes: [mustard, navy, wine, olive],
+        sizes: ['Set of 3, 16 × 16 in', 'Set of 3, 18 × 18 in'],
+        details: ['Sold as a set of three', 'One woven, two plain', 'Removable covers'],
+      },
+      {
+        slug: 'phundna',
+        name: 'Phundna tasselled cushion',
+        summary: 'A textured cushion with tassels at the corners.',
+        finishes: [white, navy, rust],
+        sizes: ['16 × 16 in', '18 × 18 in', '20 × 20 in'],
+        details: ['Corner tassels', 'Hidden zip', 'Removable cover'],
+      },
+      {
+        slug: 'gulab',
+        name: 'Gulab soft cushion',
+        summary: 'A soft pink cushion to brighten a plain sofa.',
+        finishes: [blush, mustard, teal, white],
+        sizes: ['16 × 16 in', '18 × 18 in', '20 × 20 in'],
+        details: ['Hidden zip', 'Removable cover', 'Fibre fill'],
+      },
+      {
+        slug: 'jaali',
+        name: 'Jaali patterned cushion',
+        summary: 'A geometric, lattice-style print.',
+        finishes: [navy, teal, slate],
+        sizes: ['16 × 16 in', '18 × 18 in', '20 × 20 in'],
+        details: ['Printed front', 'Plain back', 'Removable cover'],
+      },
+      {
+        slug: 'neel',
+        name: 'Neel cushion set',
+        summary: 'Blues, stripes and prints chosen to go together.',
+        finishes: [sky, navy, white],
+        sizes: ['Set of 3', 'Set of 5'],
+        details: ['Mixed plain and patterned', 'Hidden zips', 'Removable covers'],
       },
     ],
   },
@@ -425,3 +535,23 @@ export const findProduct = (category: string, slug: string): Product | undefined
 
 export const priceLabel = (price?: number): string =>
   price === undefined ? 'Price on enquiry' : `₹${price.toLocaleString('en-IN')}`;
+
+export const photo = (product: Product): string => `assets/images/products/${product.slug}.webp`;
+
+/** Shown on the home page, in this order. */
+const featuredSlugs = [
+  'kona',
+  'nawab',
+  'parivar',
+  'mehfil',
+  'neelam',
+  'dopahar',
+  'dawat',
+  'phundna',
+];
+
+export const featured: { category: Category; product: Product }[] = featuredSlugs.flatMap((slug) =>
+  categories.flatMap((category) =>
+    category.products.filter((p) => p.slug === slug).map((product) => ({ category, product })),
+  ),
+);

@@ -52,7 +52,7 @@ describe('order message', () => {
     const text = orderMessage([line], customer);
     for (const part of [
       'Aangan three-seater',
-      'Fabric: Teal',
+      'Upholstery: Teal',
       '3 seater, 215 cm',
       'Quantity: 2',
       '12 MG Road',

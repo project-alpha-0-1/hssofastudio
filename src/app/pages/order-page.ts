@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { categories, findCategory, findProduct, priceLabel } from '../core/catalogue';
+import { shop } from '../core/shop.config';
+import { categories, findCategory, findProduct, photo, priceLabel } from '../core/catalogue';
 import { MAX_QUANTITY, Order, orderEmail, orderWhatsapp } from '../core/order';
-import { ModelViewer } from '../ui/model-viewer';
 
 const required = (pattern: RegExp) =>
   new FormControl('', {
@@ -13,13 +13,15 @@ const required = (pattern: RegExp) =>
 
 @Component({
   selector: 'app-order-page',
-  imports: [ReactiveFormsModule, RouterLink, ModelViewer],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './order-page.html',
   styleUrl: './order-page.scss',
 })
 export class OrderPage {
   protected readonly order = inject(Order);
   protected readonly categories = categories;
+  protected readonly shop = shop;
+  protected readonly photo = photo;
   protected readonly max = MAX_QUANTITY;
   protected readonly tried = signal(false);
   protected readonly sent = signal<'WhatsApp' | 'email' | undefined>(undefined);

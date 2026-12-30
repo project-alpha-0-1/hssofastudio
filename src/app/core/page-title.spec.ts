@@ -22,12 +22,15 @@ describe('search tags', () => {
     ['/sofas', 'index, follow'],
     ['/sofas/aangan?from=ad', 'index, follow'],
     ['/contact', 'index, follow'],
+    ['/products', 'index, follow'],
+    ['/policies', 'index, follow'],
+    ['/bulk-orders', 'index, follow'],
     ['/order', 'noindex, follow'],
     ['/wardrobes', 'noindex, follow'],
   ])('names the shop and sets robots at %s', async (url, robots) => {
     await RouterTestingHarness.create(url);
-    expect(document.title).toContain('ComfortCraft');
-    expect(content('meta[name="description"]')).toContain('ComfortCraft');
+    expect(document.title).toContain('HS Sofa Studio');
+    expect(content('meta[name="description"]')).toContain('HS Sofa Studio');
     expect(content('meta[name="robots"]')).toBe(robots);
     const links = document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]');
     expect(links.length).toBe(1);

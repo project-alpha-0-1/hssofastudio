@@ -1,18 +1,22 @@
 @use '@fontsource/rozha-one';
+@use '@fontsource/instrument-serif/400.css' as instrument;
 @use '@fontsource/mukta/400.css' as mukta-regular;
 @use '@fontsource/mukta/600.css' as mukta-semibold;
 
 :root {
-  --ink: #2a1216;
-  --soft: #6b5558;
+  --ink: #18211d;
+  --soft: #57625c;
   --paper: #ffffff;
-  --line: #d8cccb;
-  --maroon: #6d1a2b;
-  --maroon-deep: #4c0f1c;
-  --marigold: #f0b73c;
+  --line: #d6dbd4;
+  --brand: #17372e;
+  --brand-deep: #0e251e;
+  --accent: #cba768;
   --display: 'Rozha One', 'Times New Roman', serif;
+  --name: 'Instrument Serif', 'Times New Roman', serif;
   --bar: 4.5rem;
   --gutter: clamp(1.1rem, 4vw, 4rem);
+  /* Side space that keeps content within 88rem on wide screens */
+  --edge: max(var(--gutter), calc((100vw - 88rem) / 2));
   color-scheme: light;
 }
 
@@ -58,6 +62,10 @@ p {
   text-wrap: pretty;
 }
 
+img {
+  background: #e6e9e3;
+}
+
 a {
   color: inherit;
   text-underline-offset: 0.2em;
@@ -95,15 +103,33 @@ textarea {
   }
 
   &.primary {
-    border-color: var(--maroon);
-    background: var(--maroon);
+    border-color: var(--brand);
+    background: var(--brand);
     color: #fff;
 
     &:hover {
-      border-color: var(--maroon-deep);
-      background: var(--maroon-deep);
+      border-color: var(--brand-deep);
+      background: var(--brand-deep);
     }
   }
+}
+
+/* Buttons on the dark green */
+.btn.light,
+.btn.line {
+  border-color: #fff;
+  color: #fff;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--ink);
+  }
+}
+
+.btn.light:not(:hover) {
+  background: #fff;
+  color: var(--ink);
 }
 
 .stepper {
